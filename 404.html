@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
-    <link rel="stylesheet" href="styles.css?v=20261127" />
+    <link rel="stylesheet" href="/styles.css?v=20261127" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -17,8 +17,8 @@
   </head>
   <body>
     <div class="navbar">
-      <a href="index.html" class="logo" aria-label="Loewen Property Works — home">
-        <img src="images/logo/Logo_white.png" alt="Loewen Property Works" />
+      <a href="/index.html" class="logo" aria-label="Loewen Property Works — home">
+        <img src="/images/logo/Logo_white.png" alt="Loewen Property Works" />
         <p>Loewen Property Works Inc.</p>
       </a>
       <a href="tel:+15195882264" class="mobile-call-btn">
@@ -46,10 +46,13 @@
       </div>
       <div class="nav-links" id="nav-links">
         <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about-us.html">About Us</a></li>
-          <li class="nav-dropdown">
-            <a href="services.html">Our Services</a>
+          <li><a href="/index.html">Home</a></li>
+          <li><a href="/about-us.html">About Us</a></li>
+          <!-- WINDROW RELEASE: restore the dropdown by changing this <li> back to
+               <li class="nav-dropdown"> and uncommenting the block below. -->
+          <li>
+            <a href="/services.html">Our Services</a>
+            <!--
             <button
               type="button"
               class="nav-dropdown-toggle"
@@ -60,11 +63,12 @@
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>
             </button>
             <ul class="nav-submenu" id="services-menu">
-              <li><a href="windrow-clearing-modern.html">Snow Windrow Clearing</a></li>
+              <li><a href="/windrow-clearing-modern.html">Snow Windrow Clearing</a></li>
             </ul>
+            -->
           </li>
-          <li><a href="products.html">Products</a></li>
-          <li class="nav-contact-item"><a href="contact-us.html">Contact Us</a></li>
+          <li><a href="/products.html">Products</a></li>
+          <li class="nav-contact-item"><a href="/contact-us.html">Contact Us</a></li>
           <li>
             <a href="tel:+15195882264"
               ><button>
@@ -91,8 +95,8 @@
       <h1 style="font-family: var(--font-heading); font-size: clamp(2rem, 5vw, 3rem); color: var(--text-cream); margin-bottom: 16px;">Page Not Found</h1>
       <p style="font-size: 1.1rem; color: rgba(255,255,255,0.7); margin-bottom: 32px; max-width: 480px;">The page you're looking for doesn't exist or has been moved. Let's get you back on track.</p>
       <div style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;">
-        <a href="index.html" style="display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-heading); font-size: 0.95rem; color: var(--text-light); background: var(--accent-green); padding: 14px 32px; border-radius: 2rem; text-decoration: none;">Go Home</a>
-        <a href="contact-us.html" style="display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-heading); font-size: 0.95rem; color: var(--text-cream); background: transparent; padding: 14px 32px; border-radius: 2rem; text-decoration: none; border: 1px solid var(--text-cream);">Contact Us</a>
+        <a href="/index.html" style="display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-heading); font-size: 0.95rem; color: var(--text-light); background: var(--accent-green); padding: 14px 32px; border-radius: 2rem; text-decoration: none;">Go Home</a>
+        <a href="/contact-us.html" style="display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-heading); font-size: 0.95rem; color: var(--text-cream); background: transparent; padding: 14px 32px; border-radius: 2rem; text-decoration: none; border: 1px solid var(--text-cream);">Contact Us</a>
       </div>
     </div>
 
@@ -143,6 +147,6 @@
         navLinks.classList.toggle("active");
       });
     </script>
-    <script src="js/script.js?v=20261123"></script>
+    <script src="/js/script.js?v=20261123"></script>
   </body>
 </html>

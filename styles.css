@@ -2126,6 +2126,27 @@ form button:hover {
   background-color: #3d1818;
   border-color: #8e5757;
 }
+/* Contact form: Cloudflare Turnstile widget, privacy line, no-JS note */
+.form-turnstile {
+  min-height: 65px;
+  margin: 0 0 16px 0;
+}
+.form-privacy,
+.form-noscript {
+  margin: 12px 0 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--text-light);
+  opacity: 0.8;
+}
+.form-noscript {
+  opacity: 1;
+  margin: 0 0 16px 0;
+}
+.form-privacy a {
+  color: inherit;
+  text-decoration: underline;
+}
 /* About Us: This section defines the styling for the About Us page */
 .about-us {
   display: flex;

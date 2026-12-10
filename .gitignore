@@ -12,3 +12,6 @@ archives/
 docs/
 # Python build tool cache
 __pycache__/
+
+# Server-only config for lpw-contact.php (secrets + local template). Never commit.
+lpw-private/
