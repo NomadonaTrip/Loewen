@@ -66,7 +66,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
     />
-    <link rel="stylesheet" href="styles.css?v=20261111" />
+    <link rel="stylesheet" href="styles.css?v=20261127" />
     <!-- Favicon links -->
     <link
       rel="icon"
@@ -110,6 +110,10 @@
           "itemListElement": [
             {
               "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Snow Clearing" }
+            },
+            {
+              "@type": "Offer",
               "itemOffered": { "@type": "Service", "name": "Brush Clearing" }
             },
             {
@@ -136,10 +140,6 @@
             },
             {
               "@type": "Offer",
-              "itemOffered": { "@type": "Service", "name": "Grass Cutting" }
-            },
-            {
-              "@type": "Offer",
               "itemOffered": { "@type": "Service", "name": "Leaf Cleanup" }
             },
             {
@@ -148,6 +148,10 @@
                 "@type": "Service",
                 "name": "General Yard Cleanup"
               }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Grass Cutting" }
             },
             {
               "@type": "Offer",
@@ -163,10 +167,6 @@
             {
               "@type": "Offer",
               "itemOffered": { "@type": "Service", "name": "Painting" }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": { "@type": "Service", "name": "Snow Clearing" }
             },
             {
               "@type": "Offer",
@@ -228,7 +228,21 @@
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="about-us.html">About Us</a></li>
-          <li><a href="services.html">Our Services</a></li>
+          <li class="nav-dropdown">
+            <a href="services.html">Our Services</a>
+            <button
+              type="button"
+              class="nav-dropdown-toggle"
+              aria-expanded="false"
+              aria-controls="services-menu"
+              aria-label="Show service pages"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            <ul class="nav-submenu" id="services-menu">
+              <li><a href="windrow-clearing-modern.html">Snow Windrow Clearing</a></li>
+            </ul>
+          </li>
           <li><a href="products.html">Products</a></li>
           <li class="nav-contact-item"><a href="contact-us.html">Contact Us</a></li>
           <li>
@@ -262,8 +276,37 @@
     <div class="service-collection">
       <!-- KEY SERVICES (1-8) -->
 
-      <!-- 1. Brush Clearing -->
-      <div class="service-details" id="brush-clearing-section">
+      <!-- 1. Snow Clearing -->
+      <div class="service-details" id="snow-clearing-section">
+        <div id="snow-clearing">
+          <img
+            src="images/Services-Pics/Snow_clearing_after.jpg"
+            alt="After snow clearing"
+          />
+          <span class="image-caption caption-after">After Snow Clearing</span>
+          <span class="image-caption caption-before">Before Snow Clearing</span>
+        </div>
+        <div class="detail">
+          <h2>Snow Clearing</h2>
+          <hr />
+          <p>
+            Currently we are equipped with a snowblower, shovels and an ice
+            scraper and can clear sidewalks, driveways and very small parking
+            lots (3 – 4 cars). After clearing, we usually will apply either salt
+            or ice melter. We can do pay-as-you-go or set you up with a season
+            package.
+          </p>
+          <a
+            href="images/Portfolio/Snow Clearing.pdf"
+            download
+            class="portfolio-cta"
+            >See Examples</a
+          >
+        </div>
+      </div>
+
+      <!-- 2. Brush Clearing -->
+      <div class="service-details-reverse" id="brush-clearing-section">
         <div id="brush-clearing">
           <img
             src="images/Services-Pics/Brush-Clearing_after.jpg"
@@ -309,8 +352,8 @@
         </div>
       </div>
 
-      <!-- 2. Tree Cutting -->
-      <div class="service-details-reverse" id="tree-cutting-section">
+      <!-- 3. Tree Cutting -->
+      <div class="service-details" id="tree-cutting-section">
         <div id="tree-cutting">
           <img
             src="images/Services-Pics/tree_cutting_after.jpg"
@@ -356,8 +399,8 @@
         </div>
       </div>
 
-      <!-- 3. Pruning -->
-      <div class="service-details" id="pruning-section">
+      <!-- 4. Pruning -->
+      <div class="service-details-reverse" id="pruning-section">
         <div id="Pruning">
           <img
             src="images/Services-Pics/Pruning_after.jpg"
@@ -386,8 +429,8 @@
         </div>
       </div>
 
-      <!-- 4. Sodding/Seeding -->
-      <div class="service-details-reverse" id="sodding-seeding-section">
+      <!-- 5. Sodding/Seeding -->
+      <div class="service-details" id="sodding-seeding-section">
         <div id="sodding-seeding">
           <img
             src="images/Services-Pics/Sodding_after.jpg"
@@ -452,8 +495,8 @@
         </div>
       </div>
 
-      <!-- 5. Flower/Shrub Beds -->
-      <div class="service-details" id="flower-shrubs-section">
+      <!-- 6. Flower/Shrub Beds -->
+      <div class="service-details-reverse" id="flower-shrubs-section">
         <div id="flower-shrubs">
           <img
             src="images/Services-Pics/Flower_bed_after.jpg"
@@ -491,47 +534,6 @@
           </p>
           <a
             href="images/Portfolio/Flowers beds.pdf"
-            download
-            class="portfolio-cta"
-            >See Examples</a
-          >
-        </div>
-      </div>
-
-      <!-- 6. Grass Cutting -->
-      <div class="service-details-reverse" id="grass-cutting-section">
-        <div id="grass-cutting">
-          <img
-            src="images/Services-Pics/Grass_cutting_after.jpg"
-            alt="After grass cutting"
-          />
-          <span class="image-caption caption-after">After Grass Cutting</span>
-          <span class="image-caption caption-before">Before Grass Cutting</span>
-        </div>
-        <div class="detail">
-          <h2>Grass Cutting</h2>
-          <hr />
-          <p>
-            Yes, we do the traditional grass cutting with a lawn mower. However,
-            we also specialize in cutting down TALL out-of-control grass with a
-            specialized piece of equipment. There is no limit to how tall the
-            grass can be. We have cut down grass that has been almost 4 feet
-            tall, but we can go much higher than this. For regular mowing, the
-            two most important things are a sharp blade and the right height
-            setting which, in most cases, is about 3 or 3.5 inches. A sharp
-            blade prevents tearing of the grass blades and thus disease entry,
-            and the proper height setting works to reduce weeds while keeping
-            your lawn looking neat and providing enough grass blade surface area
-            for sufficient photosynthesis to take place for grass health. We
-            ensure that our mower has a sharp cutting blade and is set to the
-            correct height. Having said this, it is a good idea for a last
-            cutting in early November to take place before most of the leaves
-            have fallen where the setting is a little lower. This will both help
-            with leaf cleanups later in November as well as make it easier for
-            new grass growth in the spring.
-          </p>
-          <a
-            href="images/Portfolio/Grass Cutting.pdf"
             download
             class="portfolio-cta"
             >See Examples</a
@@ -609,8 +611,49 @@
 
       <!-- ADDITIONAL SERVICES (9-16) -->
 
-      <!-- 9. Demolition -->
-      <div class="service-details" id="demolition-section">
+      <!-- 9. Grass Cutting -->
+      <div class="service-details" id="grass-cutting-section">
+        <div id="grass-cutting">
+          <img
+            src="images/Services-Pics/Grass_cutting_after.jpg"
+            alt="After grass cutting"
+          />
+          <span class="image-caption caption-after">After Grass Cutting</span>
+          <span class="image-caption caption-before">Before Grass Cutting</span>
+        </div>
+        <div class="detail">
+          <h2>Grass Cutting</h2>
+          <hr />
+          <p>
+            Yes, we do the traditional grass cutting with a lawn mower. However,
+            we also specialize in cutting down TALL out-of-control grass with a
+            specialized piece of equipment. There is no limit to how tall the
+            grass can be. We have cut down grass that has been almost 4 feet
+            tall, but we can go much higher than this. For regular mowing, the
+            two most important things are a sharp blade and the right height
+            setting which, in most cases, is about 3 or 3.5 inches. A sharp
+            blade prevents tearing of the grass blades and thus disease entry,
+            and the proper height setting works to reduce weeds while keeping
+            your lawn looking neat and providing enough grass blade surface area
+            for sufficient photosynthesis to take place for grass health. We
+            ensure that our mower has a sharp cutting blade and is set to the
+            correct height. Having said this, it is a good idea for a last
+            cutting in early November to take place before most of the leaves
+            have fallen where the setting is a little lower. This will both help
+            with leaf cleanups later in November as well as make it easier for
+            new grass growth in the spring.
+          </p>
+          <a
+            href="images/Portfolio/Grass Cutting.pdf"
+            download
+            class="portfolio-cta"
+            >See Examples</a
+          >
+        </div>
+      </div>
+
+      <!-- 10. Demolition -->
+      <div class="service-details-reverse" id="demolition-section">
         <div id="demolition">
           <img
             src="images/Services-Pics/Demolition_after.jpg"
@@ -646,8 +689,8 @@
         </div>
       </div>
 
-      <!-- 10. Junk Sorting -->
-      <div class="service-details-reverse" id="junk-sorting-section">
+      <!-- 11. Junk Sorting -->
+      <div class="service-details" id="junk-sorting-section">
         <div id="junk-sorting">
           <img
             src="images/Services-Pics/Junk_sorting_during.jpg"
@@ -685,8 +728,8 @@
         </div>
       </div>
 
-      <!-- 11. Painting -->
-      <div class="service-details" id="painting-section">
+      <!-- 12. Painting -->
+      <div class="service-details-reverse" id="painting-section">
         <div id="painting">
           <img
             src="images/Services-Pics/Painting_after.jpg"
@@ -716,33 +759,8 @@
           >
         </div>
       </div>
-      <div class="service-details-reverse" id="snow-clearing-section">
-        <div id="snow-clearing">
-          <img
-            src="images/Services-Pics/Snow_clearing_after.jpg"
-            alt="After snow clearing"
-          />
-          <span class="image-caption caption-after">After Snow Clearing</span>
-          <span class="image-caption caption-before">Before Snow Clearing</span>
-        </div>
-        <div class="detail">
-          <h2>Snow Clearing</h2>
-          <hr />
-          <p>
-            Currently we are equipped with a snowblower, shovels and an ice
-            scraper and can clear sidewalks, driveways and very small parking
-            lots (3 – 4 cars). After clearing, we usually will apply either salt
-            or ice melter. We can do pay-as-you-go or set you up with a season
-            package.
-          </p>
-          <a
-            href="images/Portfolio/Snow Clearing.pdf"
-            download
-            class="portfolio-cta"
-            >See Examples</a
-          >
-        </div>
-      </div>
+
+      <!-- 13. Hydro Connection Digs -->
       <div class="service-details" id="hydro-digs-section">
         <div id="hydro-digs">
           <img
@@ -817,6 +835,8 @@
           >
         </div>
       </div>
+
+      <!-- 14. Hardwood Floor Refinishing -->
       <div class="service-details-reverse" id="hardwood-flooring-section">
         <div id="hardwood-flooring">
           <img
@@ -860,6 +880,8 @@
           >
         </div>
       </div>
+
+      <!-- 15. Cleaning -->
       <div class="service-details" id="cleaning-section">
         <div id="cleaning">
           <img
@@ -887,6 +909,8 @@
           </p>
         </div>
       </div>
+
+      <!-- 16. Handyman Repairs -->
       <div class="service-details-reverse" id="handyman-repairs-section">
         <div id="handyman-repairs">
           <img
@@ -956,6 +980,7 @@
           >
         </div>
       </div>
+
     </div>
     <div class="take-care">
       <div class="take-care-text">
@@ -1036,6 +1061,6 @@
         });
       });
     </script>
-    <script src="js/script.js?v=20261111"></script>
+    <script src="js/script.js?v=20261123"></script>
   </body>
 </html>
