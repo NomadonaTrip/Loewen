@@ -1,0 +1,32 @@
+# ── Loewen Property Works: security additions ─────────────────
+# Paste this at the END of public_html/.htaccess using
+# Netfirms > Hosting > .htaccess Editor. Copy the existing contents
+# somewhere safe first. Keep whatever Netfirms already put there
+# (cache rules etc.). This block only adds to it.
+
+# Show our own 404 page instead of the host's ad page.
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+
+# One canonical address: www -> bare domain (matches the canonical tags).
+RewriteCond %{HTTP_HOST} ^www\.loewenpropertyworks\.ca$ [NC]
+RewriteRule ^(.*)$ https://loewenpropertyworks.ca/$1 [R=301,L]
+
+# Never serve internal folders or working files. robots.txt only asks
+# crawlers to stay away; these rules actually block access.
+RewriteRule ^(docs|archives|tools|lpw-private|prompts|2025|2026)(/|$) - [R=404,L,NC]
+RewriteRule (^|/)[^/]+\.(md|py|psd|ai|zip|log|bak|sql|heic|docx|csv)$ - [R=404,L,NC]
+RewriteRule ^testimonial - [R=404,L,NC]
+# Dotfiles and dot-folders (.git, .env, .playwright-mcp ...), but keep
+# .well-known reachable for SSL renewal.
+RewriteRule (^|/)\.(?!well-known(/|$)) - [R=404,L,NC]
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set Content-Security-Policy "frame-ancestors 'self'"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+# ── end Loewen additions ──────────────────────────────────────

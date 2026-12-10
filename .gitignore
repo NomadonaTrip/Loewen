@@ -12,3 +12,7 @@ archives/
 docs/
 # Python build tool cache
 __pycache__/
+
+# Filled-in secrets for lpw-contact.php (template is contact-config.example.php)
+lpw-private/contact-config.php
+lpw-private/ratelimit/
