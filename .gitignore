@@ -13,6 +13,5 @@ docs/
 # Python build tool cache
 __pycache__/
 
-# Filled-in secrets for lpw-contact.php (template is contact-config.example.php)
-lpw-private/contact-config.php
-lpw-private/ratelimit/
+# Server-only config for lpw-contact.php (secrets + local template). Never commit.
+lpw-private/

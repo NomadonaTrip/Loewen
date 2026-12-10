@@ -18,7 +18,7 @@
  *
  * Secrets live OUTSIDE the web root (next to public_html_static, not inside it):
  *   <home>/lpw-private/contact-config.php
- * Template: lpw-private/contact-config.example.php in the repo.
+ * It returns ['turnstile_secret' => '...', 'formspree_url' => '...'].
  */
 
 declare(strict_types=1);
