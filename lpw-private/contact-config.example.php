@@ -1,7 +1,9 @@
 <?php
-// Copy to contact-config.php, fill in, and upload to the host at:
-//   /home/users/web/b2558/nf.loewenpropertyworksc/lpw-private/contact-config.php
-// i.e. a NEW folder NEXT TO public_html_static (not inside it), so it can never be served.
+// Copy to contact-config.php, fill in, and upload it to a NEW folder called
+// lpw-private that sits NEXT TO public_html_static (not inside it), so it can
+// never be served:
+//   <hosting home>/lpw-private/contact-config.php
+//   <hosting home>/public_html_static/lpw-contact.php
 // The filled-in contact-config.php is gitignored. Never commit it.
 return [
     // Cloudflare dashboard > Turnstile > (widget) > Secret Key
