@@ -16,7 +16,7 @@
  *   5. Per-IP rate limit
  *   6. Field validation (lengths, email format, link-stuffing)
  *
- * Secrets live OUTSIDE the web root (next to public_html, not inside it):
+ * Secrets live OUTSIDE the web root (next to public_html_static, not inside it):
  *   <home>/lpw-private/contact-config.php
  * Template: lpw-private/contact-config.example.php in the repo.
  */

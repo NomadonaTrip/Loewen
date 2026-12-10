@@ -1,5 +1,5 @@
 # ── Loewen Property Works: security additions ─────────────────
-# Paste this at the END of public_html/.htaccess using
+# Paste this at the END of public_html_static/.htaccess using
 # Netfirms > Hosting > .htaccess Editor. Copy the existing contents
 # somewhere safe first. Keep whatever Netfirms already put there
 # (cache rules etc.). This block only adds to it.
