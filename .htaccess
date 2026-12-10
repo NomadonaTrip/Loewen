@@ -1,15 +1,14 @@
-# ── Loewen Property Works: security additions ─────────────────
-# Paste this at the END of public_html_static/.htaccess using
-# Netfirms > Hosting > .htaccess Editor. Copy the existing contents
-# somewhere safe first. Keep whatever Netfirms already put there
-# (cache rules etc.). This block only adds to it.
+# ── Loewen Property Works additions (keep above the EnforceSSL block) ──
+# If the site ever shows a 500 error after a change here, restore the
+# previous version of this file.
 
-# Show our own 404 page instead of the host's ad page.
 ErrorDocument 404 /404.html
 
+<IfModule mod_rewrite.c>
 RewriteEngine On
 
-# One canonical address: www -> bare domain (matches the canonical tags).
+# One permanent hop to the canonical address: http -> https, www -> bare.
+RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^www\.loewenpropertyworks\.ca$ [NC]
 RewriteRule ^(.*)$ https://loewenpropertyworks.ca/$1 [R=301,L]
 
@@ -18,9 +17,10 @@ RewriteRule ^(.*)$ https://loewenpropertyworks.ca/$1 [R=301,L]
 RewriteRule ^(docs|archives|tools|lpw-private|prompts|2025|2026)(/|$) - [R=404,L,NC]
 RewriteRule (^|/)[^/]+\.(md|py|psd|ai|zip|log|bak|sql|heic|docx|csv)$ - [R=404,L,NC]
 RewriteRule ^testimonial - [R=404,L,NC]
-# Dotfiles and dot-folders (.git, .env, .playwright-mcp ...), but keep
-# .well-known reachable for SSL renewal.
+# Dotfiles and dot-folders (.git, .env ...), but keep .well-known
+# reachable for SSL renewal.
 RewriteRule (^|/)\.(?!well-known(/|$)) - [R=404,L,NC]
+</IfModule>
 
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=31536000"
@@ -29,4 +29,14 @@ RewriteRule (^|/)\.(?!well-known(/|$)) - [R=404,L,NC]
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
-# ── end Loewen additions ──────────────────────────────────────
+# ── End Loewen additions ──
+
+# Begin EnforceSSL loewenpropertyworks.ca
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^(www.)?loewenpropertyworks.ca$
+RewriteCond %{HTTPS} !=on
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L]
+</IfModule>
+# End EnforceSSL
